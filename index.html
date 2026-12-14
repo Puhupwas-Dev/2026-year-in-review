@@ -270,7 +270,7 @@ main>section:after{border-radius:inherit;background:linear-gradient(105deg,#ffff
 <style>
 /* Hero centerpiece: a true six-face glass cube with the story title suspended inside. */
 .art{height:min(650px,72vh);min-height:450px;max-width:680px;display:grid;place-items:center;perspective:1450px;perspective-origin:50% 48%;transform-style:preserve-3d}
-.hero-glass-cube{--cube:clamp(250px,34vw,440px);position:relative;width:var(--cube);height:var(--cube);transform-style:preserve-3d;transform:rotateX(-12deg) rotateY(-25deg) translateZ(20px);animation:cubeHover 6.5s ease-in-out infinite alternate;filter:drop-shadow(30px 45px 48px #1607239c)}
+.hero-glass-cube{--cube:clamp(250px,34vw,440px);position:relative;width:var(--cube);height:var(--cube);transform-style:preserve-3d;transform:rotateX(-14deg) rotateY(-36deg) translateZ(20px);animation:cubeHover 6.5s ease-in-out infinite alternate;filter:drop-shadow(30px 45px 48px #1607239c)}
 .glass-face{position:absolute;inset:0;width:100%;height:100%;border:1px solid #eff7ffbd;background:linear-gradient(135deg,#e7f3ff22,#fff8 8%,#91baff0b 47%,#fceaff20 100%);box-shadow:inset 0 0 35px #d8eaff20,inset 0 0 2px #fff,0 0 24px #b8d7ff42;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);backface-visibility:visible}
 .glass-front{transform:translateZ(calc(var(--cube)/2));display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px;color:#fff;text-shadow:0 6px 25px #17112d90;background:linear-gradient(145deg,#fff2,#fff0 28%,#ffb5ea14 75%,#b8d2ff22)}
 .glass-front:before,.glass-front:after{content:"";position:absolute;pointer-events:none}
@@ -281,15 +281,15 @@ main>section:after{border-radius:inherit;background:linear-gradient(105deg,#ffff
 .glass-front strong em{font-style:normal;color:var(--lime)}
 .cube-subtitle{font:10px/1.7 var(--mono);letter-spacing:.12em;color:#fff;margin-top:24px;text-shadow:0 3px 12px #261136}
 .glass-back{transform:rotateY(180deg) translateZ(calc(var(--cube)/2));background:linear-gradient(135deg,#b4d4ff18,#edb3ff0c)}
-.glass-right{transform:rotateY(90deg) translateZ(calc(var(--cube)/2));background:linear-gradient(90deg,#c9dbff24,#fff6 45%,#829aff20)}
+.glass-right{transform:rotateY(90deg) translateZ(calc(var(--cube)/2));background:linear-gradient(90deg,#b6ccff48,#c2c9ff37 42%,#7389ff40)}
 .glass-left{transform:rotateY(-90deg) translateZ(calc(var(--cube)/2));background:linear-gradient(90deg,#fff7,#9fb8ff24)}
 .glass-top{transform:rotateX(90deg) translateZ(calc(var(--cube)/2));background:linear-gradient(135deg,#fff8,#a6c8ff25)}
 .glass-bottom{transform:rotateX(-90deg) translateZ(calc(var(--cube)/2));background:linear-gradient(135deg,#c8f66a30,#ffb5ea22)}
 .art .poster{display:none}.art .orbit{z-index:6;right:-1%;top:14%;transform:translateZ(180px) rotate(13deg)}.art .spark{z-index:6;right:2%;bottom:13%;transform:translateZ(150px)}.art .caption{z-index:6;left:1%;bottom:3%;transform:translateZ(150px);background:#fff1}
-@keyframes cubeHover{0%{transform:rotateX(-12deg) rotateY(-25deg) translateY(5px) translateZ(15px)}100%{transform:rotateX(-8deg) rotateY(-17deg) translateY(-15px) translateZ(35px)}}
+@keyframes cubeHover{0%{transform:rotateX(-14deg) rotateY(-36deg) translateY(5px) translateZ(15px)}100%{transform:rotateX(-10deg) rotateY(-27deg) translateY(-15px) translateZ(35px)}}
 @media(max-width:800px){.art{width:100%;height:46vh;min-height:340px;right:0;bottom:58px;opacity:1}.hero-glass-cube{--cube:clamp(245px,58vw,350px)}.art .orbit{right:0;top:4%}.art .spark{right:1%;bottom:3%}.art .caption{left:0;bottom:-2%}}
 @media(max-width:480px){.hero-glass-cube{--cube:clamp(225px,67vw,290px)}.glass-front{padding:18px}.cube-label{font-size:8px;margin-bottom:16px}.glass-front strong{font-size:clamp(50px,14vw,68px)}.cube-subtitle{font-size:8px;margin-top:17px}.art .orbit{width:62px;height:62px;font-size:6px}}
-@media(prefers-reduced-motion:reduce){.hero-glass-cube{animation:none;transform:rotateX(-10deg) rotateY(-22deg) translateZ(20px)}}
+@media(prefers-reduced-motion:reduce){.hero-glass-cube{animation:none;transform:rotateX(-12deg) rotateY(-32deg) translateZ(20px)}}
 </style>
 </head>
 <body>
