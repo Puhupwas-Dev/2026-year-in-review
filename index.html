@@ -248,6 +248,25 @@ main>section.hero{transform:perspective(1500px) translateZ(88px) rotateY(-2deg) 
 .dragging-back{transition:translate .85s cubic-bezier(.2,.8,.2,1)!important}
 @media(prefers-reduced-motion:reduce){.dragging-back{transition:none!important}}
 </style>
+<style>
+/* Wide layout + unmistakable glass-box depth pass. */
+main{width:min(90vw,1480px);perspective:2200px;perspective-origin:50% 42%;transform-style:preserve-3d}
+main:before{inset:22px -10px 26px;border:2px solid #d9e8ffad;border-radius:26px;background:linear-gradient(90deg,#d7e7ff18,transparent 8%,transparent 91%,#b4ceff17),linear-gradient(180deg,#fff1,transparent 12%,transparent 88%,#c8f66a18);box-shadow:inset 22px 0 35px -25px #fff,inset -24px 0 38px -25px #9ebaff,0 0 34px #9dbbff85,0 0 95px #6a7fd04d,inset 0 0 80px #a8bdff1c;transform:translateZ(-105px) scale(.985)}
+main:after{inset:22px -10px 26px;border:1px solid #ffffff55;border-left:9px solid #d8e8ff70;border-right:9px solid #b5ceff70;border-bottom:8px solid #d9ff79a6;border-radius:26px;box-shadow:0 26px 42px #02040b77,inset 12px 0 20px -12px #fff,inset -12px 0 20px -12px #b4caff;transform:translateZ(-58px) scale(.985)}
+main>section{width:calc(100% - 76px);margin-bottom:62px;border-radius:9px;border:2px solid #f8fbffb8;border-right-width:5px;border-bottom-width:16px;border-bottom-color:#b9c9edaa;transform-style:preserve-3d;backface-visibility:visible;box-shadow:0 12px 0 -1px #f4f7ffad,0 26px 0 -4px #a5b8e9a3,0 42px 0 -8px #6578a8c7,0 61px 0 -12px #2c3652e0,0 83px 92px #000e,0 0 46px #a9c9ff72,inset 0 3px 0 #fff,inset 16px 0 24px -17px #fff,inset -17px 0 25px -17px #d3e3ff}
+main>section:nth-of-type(odd){transform:perspective(1800px) translateZ(54px) rotateY(-2.2deg) rotateX(.7deg)}
+main>section:nth-of-type(even){transform:perspective(1800px) translateZ(36px) rotateY(2.2deg) rotateX(-.6deg)}
+main>section.hero{width:calc(100% - 34px);border-radius:12px;border-right-width:6px;border-bottom-width:20px;border-bottom-color:#f0caffb0;transform:perspective(1800px) translateZ(82px) rotateY(-1.6deg) rotateX(.55deg);box-shadow:0 15px 0 -1px #ffc1e8bd,0 31px 0 -4px #c39cffb0,0 47px 0 -8px #795485d1,0 65px 0 -12px #362841ed,0 93px 118px #000f,0 0 78px #ff5ba299,inset 0 3px 0 #fff}
+main>section:after{border-radius:inherit;background:linear-gradient(105deg,#ffffff15 0%,transparent 13%,transparent 86%,#c5d9ff20 100%),linear-gradient(180deg,#fff2,transparent 5%,transparent 95%,#d7eaff2c);box-shadow:inset 5px 0 0 #ffffff1c,inset -6px 0 0 #b9d0ff24,inset 0 -10px 0 #ffffff16}
+.stat-grid .stat,.chapter-card,.memory,.vote-row,.letter{transform:perspective(1000px) translateZ(36px);border-radius:8px;box-shadow:0 10px 0 #c3c7d5,0 22px 0 -4px #8b94ad,0 40px 48px #11182c70,inset 0 3px 0 #fff}
+.chapter-card{transform:perspective(1000px) rotateY(-2deg) translateZ(42px);box-shadow:0 11px 0 #77708d,0 25px 0 -4px #444055,0 45px 54px #000b,inset 0 3px 0 #ffffff72}
+.memory{box-shadow:0 11px 0 #b4bd9c,0 25px 0 -4px #77845a,0 46px 55px #101909a8,inset 0 3px 0 #fff}
+.vote-row{transform:perspective(1000px) translateZ(34px);box-shadow:0 10px 0 #d9673c,0 24px 0 -4px #984b34,0 46px 52px #3e160fa8,inset 0 3px 0 #fff}
+.letter{box-shadow:0 11px 0 #c8f66a,0 25px 0 -4px #879952,0 46px 58px #171b296b,inset 0 3px 0 #fff}
+@media(max-width:800px){main{width:94vw;padding-top:98px}main:before,main:after{inset:14px -2px 20px;border-radius:20px}main>section,main>section.hero{width:calc(100% - 24px);margin-bottom:42px;border-radius:12px;transform:translateZ(22px)!important;border-right-width:3px;border-bottom-width:11px;box-shadow:0 9px 0 -1px #edf4ff9c,0 19px 0 -4px #869bd68a,0 32px 0 -8px #34466d9c,0 48px 58px #000b,inset 0 2px 0 #fff}.stat-grid .stat,.chapter-card,.vote-row{transform:translateZ(18px)}.chapter-card{transform:translateZ(20px)}.memory,.letter{translate:0 0 18px}}
+@media(max-width:480px){main{width:96vw;padding-top:82px}main>section,main>section.hero{width:calc(100% - 12px);margin-bottom:34px}}
+@media(prefers-reduced-motion:reduce){main>section{transform:none!important}}
+</style>
 </head>
 <body>
 <header class="topbar"><a class="brand" href="#top" aria-label="Back to beginning">PUHUPWAS<span>®</span> 2026</a><div class="top-right"><nav class="nav" aria-label="Story chapters"><a href="#glance">The year</a><a href="#timeline">Chapters</a><a href="#moments">Moments</a><a href="#note">A note</a></nav></div><div class="progress" aria-hidden="true"></div></header>
