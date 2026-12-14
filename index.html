@@ -294,11 +294,11 @@ main>section:after{border-radius:inherit;background:linear-gradient(105deg,#ffff
 <style>
 /* QA fixes: keep the floating cube, text, cards, and controls in clear, usable layers. */
 @media(min-width:801px){
-  .hero{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(12px,2vw,34px)}
-  .hero-copy{max-width:590px}
+  .hero{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,3vw,48px)}
+  .hero-copy{max-width:650px}
   .hero h1{font-size:clamp(68px,8.7vw,124px);line-height:.88;letter-spacing:-.095em}
-  .art{max-width:500px;transform:none}
-  .hero-glass-cube{--cube:clamp(250px,30vw,390px)}
+  .art{max-width:380px;transform:none}
+  .hero-glass-cube{--cube:clamp(245px,25vw,330px)}
 }
 .broadcast-lower-third{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;z-index:3;margin-top:24px;width:max-content;max-width:100%;}
 .chapter-card{width:100%;max-width:490px;min-height:230px;padding:28px!important;background:linear-gradient(145deg,#ffffff12,#ffffff06);border:1px solid #ffffff20;border-radius:12px;}
@@ -315,6 +315,12 @@ main>section:after{border-radius:inherit;background:linear-gradient(105deg,#ffff
 .reveal{opacity:1;transform:none}
 .stats h2,.stats .section-kicker,.stats .section-intro,.future h2,.future .section-kicker,.gallery h2,.gallery .section-intro{color:var(--ink)!important}
 .stats .section-kicker,.future .section-kicker,.gallery .section-kicker{color:#514b49!important}
+@media(min-width:801px) and (max-width:1024px){
+  .hero{height:auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;padding:128px 8vw 108px}
+  .hero-copy{max-width:100%}.hero h1{font-size:clamp(64px,10vw,96px)}
+  .art{position:relative!important;inset:auto!important;align-self:center;width:min(100%,420px)!important;height:380px!important;min-height:0!important;margin:24px auto 0!important;transform:none!important}
+  .hero-glass-cube{--cube:clamp(250px,34vw,330px)}
+}
 @media(max-width:800px){
   main{width:94vw;padding-top:82px}
   main>section,main>section.hero{width:calc(100% - 24px)}
@@ -410,4 +416,5 @@ if(!reduce&&innerWidth>800){const field=document.querySelector('.arrow-swarm');f
 </script>
 <script>
 // Let desktop visitors reposition cards, controls, and text briefly; each returns after 30 seconds.
-(()=>{const selector='button,.pill,.memory,.chapter-card,.stat,.letter,.vote-row,h1,h2,h3,p,.eyebrow,.section-kicker,.label,.month,.moment-stamp,.demo-note,.hero-hint,.caption,.poster-top,.memory-info strong,.memory-info span,.footer span,.hero *,.topbar *,.art,.poster,.orbit,.spark,.poster-year,.poster-title,.broadcast-lower-third,.scroll-cue,.cursor-hint,.hero-actions,.brand,.nav a,.progress';const origin=new WeakMap(),timers=new WeakMap();let drag=null,suppress=null;const px=n=>Number.parseFloat(n)||0;const values=s=>{if(!s||s==='none')return[0,0,0];const v=s.split(/\s+/).map(px);return[v[0]||0,v[1]||0,v[2]||0]};document.querySelectorAll(selector).forEach(el=>el.classList.add('drag-ready'));document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;const el=e.target.closest(selector);if(!el||!document.body.contains(el))return;if(!origin.has(el))origin.set(el,{inline:el.style.translate});clearTimeout(timers.get(el));el.classList.remove('dragging-back');drag={el,id:e.pointerId,x:e.clientX,y:e.clientY,base:values(getComputedStyle(el).translate),moved:false};try{el.setPointerCapture(e.pointerId)}catch{}},{passive:true});document.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<5)return;if(!drag.moved){drag.moved=true;drag.el.classList.add('dragging')}e.preventDefault();drag.el.style.translate=`${drag.base[0]+dx}px ${drag.base[1]+dy}px ${drag.base[2]}px`},{passive:false});const finish=e=>{if(!drag||e.pointerId!==drag.id)return;const state=drag;drag=null;const el=state.el;el.classList.remove('dragging');if(!state.moved)return;suppress={el,until:Date.now()+500};timers.set(el,setTimeout(()=>{el.classList.add('dragging-back');el.style.translate=origin.get(el).inline;setTimeout(()=>el.classList.remove('dragging-back'),900)},30000))};document.addEventListener('pointerup',finish);document.addEventListener('pointercancel',finish);document.addEventListener('click',e=>{if(suppress&&Date.now()<suppress.until&&(e.target===suppress.el||suppres
+(()=>{const selector='button,.pill,.memory,.chapter-card,.stat,.letter,.vote-row,h1,h2,h3,p,.eyebrow,.section-kicker,.label,.month,.moment-stamp,.demo-note,.hero-hint,.caption,.poster-top,.memory-info strong,.memory-info span,.footer span,.hero *,.topbar *,.art,.poster,.orbit,.spark,.poster-year,.poster-title,.broadcast-lower-third,.scroll-cue,.cursor-hint,.hero-actions,.brand,.nav a,.progress';const origin=new WeakMap(),timers=new WeakMap();let drag=null,suppress=null;const px=n=>Number.parseFloat(n)||0;const values=s=>{if(!s||s==='none')return[0,0,0];const v=s.split(/\s+/).map(px);return[v[0]||0,v[1]||0,v[2]||0]};document.querySelectorAll(selector).forEach(el=>el.classList.add('drag-ready'));document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;const el=e.target.closest(selector);if(!el||!document.body.contains(el))return;if(!origin.has(el))origin.set(el,{inline:el.style.translate});clearTimeout(timers.get(el));el.classList.remove('dragging-back');drag={el,id:e.pointerId,x:e.clientX,y:e.clientY,base:values(getComputedStyle(el).translate),moved:false};try{el.setPointerCapture(e.pointerId)}catch{}},{passive:true});document.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<5)return;if(!drag.moved){drag.moved=true;drag.el.classList.add('dragging')}e.preventDefault();drag.el.style.translate=`${drag.base[0]+dx}px ${drag.base[1]+dy}px ${drag.base[2]}px`},{passive:false});const finish=e=>{if(!drag||e.pointerId!==drag.id)return;const state=drag;drag=null;const el=state.el;el.classList.remove('dragging');if(!state.moved)return;suppress={el,until:Date.now()+500};timers.set(el,setTimeout(()=>{el.classList.add('dragging-back');el.style.translate=origin.get(el).inline;setTimeout(()=>el.classList.remove('dragging-back'),900)},30000))};document.addEventListener('pointerup',finish);document.addEventListener('pointercancel',finish);document.addEventListener('click',e=>{if(suppress&&Date.now()<suppress.until&&(e.target===suppress.el||suppress.el.contains(e.target))){e.preventDefault();e.stopImmediatePropagation();suppress=null}},{capture:true});})();
+</script></body></html>
